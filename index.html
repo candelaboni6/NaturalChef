@@ -1,83 +1,998 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Natural Chef | Soluciones Cook & Chill B2B</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natural Chef | Soluciones Cook & Chill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #2D5016;
+    --verde-med: #3D6B1E;
+    --verde-claro: #7AAD3A;
+    --crema: #F5F0E8;
+    --crema-dark: #EDE5D3;
+    --tierra: #8B6914;
+    --negro: #1A1A18;
+    --gris: #6B6B65;
+    --blanco: #FDFCFA;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--blanco);
+    color: var(--negro);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 252, 250, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45, 80, 22, 0.1);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--verde);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-logo span { color: var(--negro); }
+
+  .nav-cta {
+    background: var(--verde);
+    color: var(--blanco);
+    text-decoration: none;
+    padding: 0.5rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .nav-cta:hover { background: var(--verde-med); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    background: var(--negro);
+    color: var(--blanco);
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 2.5rem 1.25rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1542010589005-d1eacc3918f2?auto=format&fit=crop&q=60&w=1200') center/cover no-repeat;
+    opacity: 0.18;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 680px;
+    padding-top: 3rem;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(122, 173, 58, 0.18);
+    border: 1px solid rgba(122, 173, 58, 0.35);
+    color: #A8D46A;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--verde-claro);
+  }
+
+  .hero-desc {
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    color: rgba(253, 252, 250, 0.72);
+    max-width: 480px;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn-primary {
+    background: var(--verde-claro);
+    color: var(--negro);
+    text-decoration: none;
+    padding: 0.85rem 1.75rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #8DC44A; transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: rgba(253, 252, 250, 0.75);
+    text-decoration: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: 100px;
+    font-weight: 400;
+    font-size: 0.95rem;
+    border: 1px solid rgba(253, 252, 250, 0.2);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(253,252,250,0.5); color: var(--blanco); }
+
+  .hero-stats {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    border-top: 1px solid rgba(253, 252, 250, 0.1);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--verde-claro);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(253,252,250,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* SECCIONES GENERALES */
+  section { padding: 4rem 1.25rem; }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--verde-med);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--negro);
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--verde-med); }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--gris);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  /* PROPUESTA DE VALOR */
+  .propuesta { background: var(--crema); }
+
+  .ventajas-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 560px) {
+    .ventajas-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 800px) {
+    .ventajas-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .ventaja-card {
+    background: var(--blanco);
+    border: 1px solid rgba(45, 80, 22, 0.1);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .ventaja-card:hover { border-color: var(--verde-claro); transform: translateY(-3px); }
+
+  .ventaja-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--verde-claro);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .ventaja-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--negro);
+  }
+
+  .ventaja-card p {
+    font-size: 0.875rem;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+
+  /* CATÁLOGO */
+  .catalogo { background: var(--blanco); }
+
+  .catalogo-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: 1px solid rgba(45,80,22,0.18);
+    color: var(--gris);
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: var(--blanco);
+  }
+
+  .catalogo-panel { display: none; }
+  .catalogo-panel.active { display: block; }
+
+  .productos-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 480px) {
+    .productos-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 700px) {
+    .productos-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .producto-item {
+    background: var(--crema);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    font-size: 0.875rem;
+    color: var(--negro);
+    border-left: 3px solid var(--verde-claro);
+    font-weight: 400;
+  }
+
+  .producto-item small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--gris);
+    margin-top: 2px;
+  }
+
+  .catalogo-note {
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--crema);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    color: var(--gris);
+    border-left: 3px solid var(--verde-claro);
+    line-height: 1.6;
+  }
+
+  /* COMO FUNCIONA */
+  .como-funciona { background: var(--negro); color: var(--blanco); }
+  .como-funciona .section-title { color: var(--blanco); }
+  .como-funciona .section-tag { color: var(--verde-claro); }
+  .como-funciona .section-desc { color: rgba(253,252,250,0.6); }
+
+  .pasos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .paso {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+    position: relative;
+  }
+
+  .paso:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    bottom: 0;
+    width: 1px;
+    background: rgba(122,173,58,0.25);
+  }
+
+  .paso-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(122,173,58,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--verde-claro);
+    font-weight: 600;
+    flex-shrink: 0;
+    background: rgba(122,173,58,0.06);
+  }
+
+  .paso-content h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+    padding-top: 0.6rem;
+  }
+
+  .paso-content p {
+    font-size: 0.875rem;
+    color: rgba(253,252,250,0.55);
+    line-height: 1.65;
+  }
+
+  /* FORMATOS */
+  .formatos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 600px) {
+    .formatos-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .formato-chip {
+    background: rgba(122,173,58,0.1);
+    border: 1px solid rgba(122,173,58,0.25);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(253,252,250,0.75);
+    line-height: 1.4;
+  }
+
+  .formato-chip strong {
+    display: block;
+    font-weight: 500;
+    color: var(--blanco);
+    font-size: 0.875rem;
+    margin-bottom: 2px;
+  }
+
+  /* CLIENTES */
+  .clientes { background: var(--crema); }
+
+  .clientes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 600px) {
+    .clientes-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .cliente-card {
+    background: var(--blanco);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem 1rem;
+    text-align: center;
+    border: 1px solid rgba(45,80,22,0.08);
+  }
+
+  .cliente-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--crema-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.75rem;
+    font-size: 18px;
+  }
+
+  .cliente-card h4 {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--negro);
+  }
+
+  /* FILOSOFIA */
+  .filosofia {
+    background: var(--verde);
+    color: var(--blanco);
+    text-align: center;
+  }
+
+  .filosofia .section-title { color: var(--blanco); font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  .filosofia .section-desc { color: rgba(253,252,250,0.75); margin: 0 auto 1.5rem; max-width: 600px; }
+
+  .filosofia-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300;
+    color: #A8D46A;
+    line-height: 1.4;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+
+  /* CONTACTO */
+  .contacto { background: var(--blanco); }
+
+  .form-wrapper {
+    background: var(--negro);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 640px) {
+    .form-wrapper { padding: 2.5rem 2.5rem; }
+  }
+
+  .form-wrapper h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--blanco);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-wrapper p {
+    font-size: 0.9rem;
+    color: rgba(253,252,250,0.55);
+    margin-bottom: 1.75rem;
+    line-height: 1.6;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 480px) {
+    .form-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  }
+
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    color: var(--blanco);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-input::placeholder { color: rgba(255,255,255,0.3); }
+  .form-input:focus { border-color: var(--verde-claro); }
+
+  .form-submit {
+    width: 100%;
+    background: var(--verde-claro);
+    color: var(--negro);
+    border: none;
+    padding: 0.95rem;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: #8DC44A; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--negro);
+    color: rgba(253,252,250,0.4);
+    text-align: center;
+    padding: 2rem 1.25rem;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  footer strong { color: rgba(253,252,250,0.7); font-weight: 500; }
+
+  /* RESPONSIVE HERO STATS */
+  @media (min-width: 768px) {
+    nav { padding: 1.1rem 2.5rem; }
+    section { padding: 5rem 2.5rem; }
+    .hero { padding: 3rem 2.5rem 2.5rem; }
+    .hero-content { padding-top: 4rem; }
+  }
+
+  /* Animaciones sutiles */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.32s; }
+  .hero-actions { animation-delay: 0.42s; }
+</style>
 </head>
-<body class="bg-gray-50 text-gray-900">
+<body>
 
-    <nav class="p-6 flex justify-between items-center bg-white shadow-sm sticky top-0 z-50">
-        <div class="text-2xl font-bold text-green-700">NATURAL<span class="text-gray-800">CHEF</span></div>
-        <a href="#contacto" class="bg-green-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-green-700 transition">Solicitar Demo</a>
-    </nav>
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Natural<span>Chef</span>
+  </a>
+  <a href="#contacto" class="nav-cta">Solicitar cotización</a>
+</nav>
 
-    <header class="py-16 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div>
-            <span class="text-green-600 font-semibold tracking-widest uppercase text-sm">Gastronomía de 5ta Gama</span>
-            <h1 class="text-4xl md:text-6xl font-extrabold mt-4 leading-tight">Escale su cocina con nuestro sistema <span class="text-green-600">Cook & Chill</span></h1>
-            <p class="mt-6 text-lg text-gray-600">Producimos miles de raciones con estandarización absoluta. Reduzca costos de personal y elimine mermas con platos listos para regenerar.</p>
-            <div class="mt-8 flex gap-4">
-                <a href="#contacto" class="bg-gray-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-black transition">Hablar con un Consultor</a>
-            </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Gastronomía de 5ª Gama · Cook &amp; Chill</div>
+    <h1>Su cocina escala.<br>Nosotros le damos<br>el <em>sistema.</em></h1>
+    <p class="hero-desc">
+      Producimos miles de raciones con estandarización absoluta. Reduzca costos de personal, elimine mermas y sirva con la calidad de siempre, todos los días.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Quiero una cotización</a>
+      <a href="#catalogo" class="btn-ghost">Ver catálogo</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">−30%</span>
+      <span class="stat-label">Costos operativos</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Trazabilidad bromatológica</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">B2B</span>
+      <span class="stat-label">Solo mayorista</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROPUESTA DE VALOR -->
+<section class="propuesta">
+  <div class="container">
+    <div class="section-tag">¿Por qué Natural Chef?</div>
+    <h2 class="section-title">No vendemos comida.<br>Vendemos <em>estructura.</em></h2>
+    <p class="section-desc">Transformamos su cocina en un sistema organizado, medible y previsible. Para restaurantes, geriátricos, estaciones de servicio y cocinas institucionales.</p>
+
+    <div class="ventajas-grid">
+      <div class="ventaja-card">
+        <span class="ventaja-num">01</span>
+        <h3>Regularidad de calidad</h3>
+        <p>El mismo sabor y textura en cada ración, en cada entrega, sin importar el volumen.</p>
+      </div>
+      <div class="ventaja-card">
+        <span class="ventaja-num">02</span>
+        <h3>Control real de costos</h3>
+        <p>Reduzca hasta un 30% en operación y mano de obra especializada.</p>
+      </div>
+      <div class="ventaja-card">
+        <span class="ventaja-num">03</span>
+        <h3>Reducción de merma</h3>
+        <p>Producción planificada y envasado al vacío minimizan pérdidas y desperdicios.</p>
+      </div>
+      <div class="ventaja-card">
+        <span class="ventaja-num">04</span>
+        <h3>Optimización de personal</h3>
+        <p>Su equipo se dedica al servicio, no a la elaboración. Mayor foco, mejor resultado.</p>
+      </div>
+      <div class="ventaja-card">
+        <span class="ventaja-num">05</span>
+        <h3>Previsibilidad de abastecimiento</h3>
+        <p>Stock programado, fechas acordadas, sin sorpresas de último momento.</p>
+      </div>
+      <div class="ventaja-card">
+        <span class="ventaja-num">06</span>
+        <h3>Seguridad bromatológica</h3>
+        <p>Cumplimiento estricto de normas mediante choque térmico controlado y trazabilidad total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="catalogo" id="catalogo">
+  <div class="container">
+    <div class="section-tag">Líneas de producción</div>
+    <h2 class="section-title">Catálogo de <em>productos</em></h2>
+    <p class="section-desc">Todas las líneas disponibles en formato porción individual o a granel, refrigerado o ultracongelado, envasado al vacío o en atmósfera modificada.</p>
+
+    <div class="catalogo-tabs">
+      <button class="tab-btn active" onclick="showTab('proteinas', this)">Proteínas</button>
+      <button class="tab-btn" onclick="showTab('guarniciones', this)">Guarniciones</button>
+      <button class="tab-btn" onclick="showTab('pastas', this)">Pastas</button>
+      <button class="tab-btn" onclick="showTab('combinados', this)">Combinados</button>
+      <button class="tab-btn" onclick="showTab('cazuelas', this)">Cazuelas</button>
+      <button class="tab-btn" onclick="showTab('sopas', this)">Sopas y cremas</button>
+      <button class="tab-btn" onclick="showTab('bases', this)">Bases de producción</button>
+      <button class="tab-btn" onclick="showTab('ensaladas', this)">Ensaladas</button>
+    </div>
+
+    <div id="proteinas" class="catalogo-panel active">
+      <div class="productos-grid">
+        <div class="producto-item">Pechuga de pollo grillada</div>
+        <div class="producto-item">Pata muslo asada</div>
+        <div class="producto-item">Pollo en juliana salteado</div>
+        <div class="producto-item">Bondiola braseada <small>entera o desmenuzada</small></div>
+        <div class="producto-item">Solomillo de cerdo asado <small>en jugo de cocción</small></div>
+        <div class="producto-item">Ribs ahumados a la barbacoa</div>
+        <div class="producto-item">Entrecot asado</div>
+        <div class="producto-item">Lomo grillado</div>
+        <div class="producto-item">Albóndigas en salsa</div>
+        <div class="producto-item">Salmón o trucha al limón</div>
+      </div>
+    </div>
+
+    <div id="guarniciones" class="catalogo-panel">
+      <div class="productos-grid">
+        <div class="producto-item">Puré de papa</div>
+        <div class="producto-item">Puré de calabaza</div>
+        <div class="producto-item">Puré de boniato con miel</div>
+        <div class="producto-item">Purés combinados</div>
+        <div class="producto-item">Arroz blanco</div>
+        <div class="producto-item">Risottos</div>
+        <div class="producto-item">Legumbres <small>lentejas, garbanzos, porotos pallares</small></div>
+        <div class="producto-item">Papas al horno</div>
+        <div class="producto-item">Papas a la crema</div>
+        <div class="producto-item">Milhojas de papas</div>
+        <div class="producto-item">Verduras grilladas <small>cebolla, pimientos, calabaza, zanahoria, zapallito, berenjena</small></div>
+        <div class="producto-item">Vegetales al vapor <small>papa, calabaza, zanahoria, zucchini, brócoli</small></div>
+      </div>
+    </div>
+
+    <div id="pastas" class="catalogo-panel">
+      <div class="productos-grid">
+        <div class="producto-item">Tallarines frescos</div>
+        <div class="producto-item">Fettuccine frescos</div>
+        <div class="producto-item">Sorrentinos</div>
+        <div class="producto-item">Ravioles</div>
+        <div class="producto-item">Panzottis</div>
+        <div class="producto-item">Salsa fileto</div>
+        <div class="producto-item">Salsa bolognesa</div>
+        <div class="producto-item">Bechamel</div>
+        <div class="producto-item">Crema de verdeo</div>
+        <div class="producto-item">Demi-glace</div>
+        <div class="producto-item">Salsa de hongos</div>
+        <div class="producto-item">Cuatro quesos</div>
+        <div class="producto-item">Frutos de mar</div>
+        <div class="producto-item">Pesto de nuez</div>
+      </div>
+    </div>
+
+    <div id="combinados" class="catalogo-panel">
+      <div class="productos-grid">
+        <div class="producto-item">Pastel de papa</div>
+        <div class="producto-item">Lasaña completa</div>
+        <div class="producto-item">Canelones combinados</div>
+      </div>
+    </div>
+
+    <div id="cazuelas" class="catalogo-panel">
+      <div class="productos-grid">
+        <div class="producto-item">Cazuela de lentejas invernal</div>
+        <div class="producto-item">Arroz a la valenciana</div>
+        <div class="producto-item">Cazuela de vegetales</div>
+        <div class="producto-item">Humita</div>
+      </div>
+    </div>
+
+    <div id="sopas" class="catalogo-panel">
+      <div class="productos-grid">
+        <div class="producto-item">Crema de calabaza</div>
+        <div class="producto-item">Crema de choclo</div>
+        <div class="producto-item">Crema de arvejas</div>
+        <div class="producto-item">Sopa minestrone</div>
+      </div>
+    </div>
+
+    <div id="bases" class="catalogo-panel">
+      <div class="productos-grid">
+        <div class="producto-item">Pollo salteado con vegetales <small>base chop suey</small></div>
+        <div class="producto-item">Ternera desmenuzada <small>base sándwich o ensaladas frías</small></div>
+        <div class="producto-item">Relleno de carne estilo criollo <small>base empanadas, tartas o pastel</small></div>
+        <div class="producto-item">Relleno de verduras o choclo <small>base tartas, canelones o lasaña</small></div>
+        <div class="producto-item">Relleno de carne o pollo <small>base tartas, empanadas o pastel</small></div>
+        <div class="producto-item">Vegetales grillados en juliana <small>base fajitas o chop suey vegetariano</small></div>
+      </div>
+    </div>
+
+    <div id="ensaladas" class="catalogo-panel">
+      <div class="productos-grid">
+        <div class="producto-item">Mix de hojas verdes <small>frescas · 24 hs de duración</small></div>
+        <div class="producto-item">Chaucha cocida</div>
+        <div class="producto-item">Zanahoria cocida</div>
+        <div class="producto-item">Brócoli cocido</div>
+        <div class="producto-item">Remolacha cocida</div>
+        <div class="producto-item">Trigo cocido</div>
+        <div class="producto-item">Garbanzo cocido</div>
+        <div class="producto-item">Huevo duro</div>
+      </div>
+    </div>
+
+    <div class="catalogo-note">
+      Todos los productos pueden solicitarse en <strong>porción individual o a granel</strong>, en formato <strong>refrigerado o ultracongelado</strong>, envasados al vacío o en atmósfera modificada según necesidad operativa.
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="como-funciona">
+  <div class="container">
+    <div class="section-tag">El proceso</div>
+    <h2 class="section-title">Cómo funciona el sistema</h2>
+    <p class="section-desc">Un modelo de abastecimiento diseñado para dar estructura real a su operación gastronómica.</p>
+
+    <div class="pasos-list">
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <div class="paso-content">
+          <h3>Consulta y diagnóstico</h3>
+          <p>Un asesor técnico analiza su operación: volumen, frecuencia, tipo de servicio y necesidades específicas.</p>
         </div>
-        <div class="rounded-2xl overflow-hidden shadow-2xl">
-            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=1000" alt="Cocina Industrial Cook and Chill" class="w-full h-full object-cover">
+      </div>
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <div class="paso-content">
+          <h3>Plan de abastecimiento personalizado</h3>
+          <p>Diseñamos juntos la selección de productos, formatos y frecuencias de entrega que mejor se adaptan a su negocio.</p>
         </div>
-    </header>
-
-    <section class="bg-white py-20 px-6">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-16">Ventajas del Sistema Cook & Chill para su Negocio</h2>
-            <div class="grid md:grid-cols-3 gap-10">
-                <div class="p-8 border rounded-2xl hover:border-green-500 transition">
-                    <div class="text-green-600 mb-4 text-3xl font-bold">01.</div>
-                    <h3 class="text-xl font-bold mb-3">Eficiencia de Costos</h3>
-                    <p class="text-gray-600">Reduzca hasta un 30% en costos operativos y mano de obra especializada.</p>
-                </div>
-                <div class="p-8 border rounded-2xl hover:border-green-500 transition">
-                    <div class="text-green-600 mb-4 text-3xl font-bold">02.</div>
-                    <h3 class="text-xl font-bold mb-3">Estandarización</h3>
-                    <p class="text-gray-600">Garantice el mismo sabor y calidad en todas sus sucursales o eventos.</p>
-                </div>
-                <div class="p-8 border rounded-2xl hover:border-green-500 transition">
-                    <div class="text-green-600 mb-4 text-3xl font-bold">03.</div>
-                    <h3 class="text-xl font-bold mb-3">Seguridad Total</h3>
-                    <p class="text-gray-600">Cumplimiento estricto de normas bromatológicas mediante choque térmico controlado.</p>
-                </div>
-            </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <div class="paso-content">
+          <h3>Producción planificada</h3>
+          <p>Elaboramos sus pedidos bajo sistema Cook &amp; Chill con choque térmico controlado y trazabilidad completa.</p>
         </div>
-    </section>
-
-    <section id="contacto" class="py-20 px-6 max-w-3xl mx-auto">
-        <div class="bg-gray-900 rounded-3xl p-10 text-white">
-            <h2 class="text-3xl font-bold mb-4">Solicite su Cotización Mayorista</h2>
-            <p class="text-gray-400 mb-8">Déjenos sus datos y un asesor técnico se contactará para diseñar su plan de abastecimiento.</p>
-            <form class="grid gap-4">
-                <input type="text" placeholder="Nombre del Establecimiento" class="p-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:border-green-500">
-                <div class="grid md:grid-cols-2 gap-4">
-                    <input type="email" placeholder="Email Corporativo" class="p-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:border-green-500">
-                    <input type="tel" placeholder="Teléfono" class="p-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:border-green-500">
-                </div>
-                <select class="p-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:border-green-500">
-                    <option>Volumen Mensual Estimado</option>
-                    <option>500 - 1,000 raciones</option>
-                    <option>1,000 - 5,000 raciones</option>
-                    <option>+5,000 raciones</option>
-                </select>
-                <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl transition mt-4">Enviar Solicitud</button>
-            </form>
+      </div>
+      <div class="paso">
+        <div class="paso-num">4</div>
+        <div class="paso-content">
+          <h3>Entrega y regeneración</h3>
+          <p>Recibe productos listos para regenerar. Su equipo sirve con calidad constante sin procesos de cocina complejos.</p>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <footer class="py-10 text-center text-gray-500 text-sm">
-        © 2026 Natural Chef Cook & Chill Solutions. Todos los derechos reservados.
-    </footer>
+    <div class="formatos-grid">
+      <div class="formato-chip">
+        <strong>Porción individual</strong>
+        Servicio preciso
+      </div>
+      <div class="formato-chip">
+        <strong>A granel</strong>
+        Mayor volumen
+      </div>
+      <div class="formato-chip">
+        <strong>Al vacío</strong>
+        Máxima vida útil
+      </div>
+      <div class="formato-chip">
+        <strong>Atmósfera modificada</strong>
+        Calidad preservada
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section class="clientes">
+  <div class="container">
+    <div class="section-tag">¿Para quién?</div>
+    <h2 class="section-title">Trabajamos con <em>operaciones reales</em></h2>
+    <p class="section-desc">Cualquier establecimiento que necesite regularidad, escala y control en su servicio de alimentación.</p>
+
+    <div class="clientes-grid">
+      <div class="cliente-card">
+        <div class="cliente-icon">🍽️</div>
+        <h4>Restaurantes</h4>
+      </div>
+      <div class="cliente-card">
+        <div class="cliente-icon">🏥</div>
+        <h4>Geriátricos</h4>
+      </div>
+      <div class="cliente-card">
+        <div class="cliente-icon">⛽</div>
+        <h4>Estaciones de servicio</h4>
+      </div>
+      <div class="cliente-card">
+        <div class="cliente-icon">🏢</div>
+        <h4>Empresas</h4>
+      </div>
+      <div class="cliente-card">
+        <div class="cliente-icon">🏫</div>
+        <h4>Cocinas institucionales</h4>
+      </div>
+      <div class="cliente-card">
+        <div class="cliente-icon">🎪</div>
+        <h4>Eventos y catering</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILOSOFÍA -->
+<section class="filosofia">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag" style="color:#A8D46A; justify-content:center; display:flex;">Nuestra filosofía</div>
+    <h2 class="section-title" style="color:var(--blanco); margin-bottom:1.5rem;">
+      Ustedes atienden comensales.
+    </h2>
+    <div class="filosofia-quote">
+      "Nosotros garantizamos el sistema que lo hace posible."
+    </div>
+    <p class="section-desc">
+      Natural Chef no es únicamente un proveedor de alimentos. Somos una plataforma gastronómica con logística industrial, diseñada para acompañar el crecimiento de nuestros clientes.
+    </p>
+    <a href="#contacto" class="btn-primary" style="display:inline-block;">Hablar con un asesor</a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="container">
+    <div class="form-wrapper">
+      <h2>Solicite su cotización mayorista</h2>
+      <p>Déjenos sus datos y un asesor técnico se contactará para diseñar su plan de abastecimiento.</p>
+
+      <div class="form-grid">
+        <input class="form-input" type="text" placeholder="Nombre del establecimiento">
+        <div class="form-row">
+          <input class="form-input" type="email" placeholder="Email corporativo">
+          <input class="form-input" type="tel" placeholder="Teléfono / WhatsApp">
+        </div>
+        <select class="form-input">
+          <option value="" disabled selected>Tipo de establecimiento</option>
+          <option>Restaurante</option>
+          <option>Geriátrico / Centro de salud</option>
+          <option>Empresa / Casino corporativo</option>
+          <option>Estación de servicio</option>
+          <option>Cocina institucional</option>
+          <option>Catering / Eventos</option>
+          <option>Otro</option>
+        </select>
+        <select class="form-input">
+          <option value="" disabled selected>Volumen mensual estimado</option>
+          <option>Menos de 500 raciones</option>
+          <option>500 – 1.000 raciones</option>
+          <option>1.000 – 5.000 raciones</option>
+          <option>Más de 5.000 raciones</option>
+        </select>
+        <button class="form-submit" type="button">Enviar solicitud →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Natural Chef</strong> · Soluciones Cook &amp; Chill · Alta Gracia, Córdoba, Argentina<br>
+  © 2026 Aterym Alta Gracia. Todos los derechos reservados.
+</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.catalogo-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
 
 </body>
 </html>
